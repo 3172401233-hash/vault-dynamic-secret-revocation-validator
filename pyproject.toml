@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vault-dynamic-secret-revocation-validator"
+version = "0.1.0"
+description = "Deterministic validator for Vault database dynamic credential revocation races"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+vault-dynamic-secret-validator = "vault_dynamic_secret_validator.acceptance:main"
+
+[tool.setuptools.packages.find]
+include = ["vault_dynamic_secret_validator*"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
